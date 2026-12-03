@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mini Learning System</title>
+  <link rel="stylesheet" href="/style.css">
+</head>
+<body>
+  <header>
+    <div class="header-row">
+      <h1>Mini Learning System</h1>
+      <div id="user-area"></div>
+    </div>
+  </header>
+
+  <main>
+    <section id="login-box" class="box">
+      <h2 id="form-title">Log in</h2>
+      <div class="tabs">
+        <button id="login-tab" class="selected" type="button">Log in</button>
+        <button id="signup-tab" class="plain-button" type="button">Sign up</button>
+      </div>
+      <form id="account-form" class="form">
+        <label id="name-row" class="hidden">Name
+          <input name="name" placeholder="Your name">
+        </label>
+        <label>Email
+          <input name="email" type="email" required>
+        </label>
+        <label>Password
+          <input name="password" type="password" required>
+        </label>
+        <label id="role-row" class="hidden">I am a
+          <select name="role">
+            <option value="STUDENT">Student</option>
+            <option value="TEACHER">Teacher</option>
+          </select>
+        </label>
+        <button id="account-button" type="submit">Log in</button>
+      </form>
+      <p id="login-message" class="message"></p>
+    </section>
+
+    <section id="app-box" class="hidden">
+      <div id="teacher-tools" class="box hidden">
+        <h2>Make a course</h2>
+        <form id="course-form" class="form">
+          <label>Course name<input name="title" required></label>
+          <label>Description<textarea name="description" required></textarea></label>
+          <button type="submit">Create course</button>
+        </form>
+        <p id="course-message" class="message"></p>
+      </div>
+
+      <h2 id="course-heading">Courses</h2>
+      <div id="course-list"></div>
+    </section>
+  </main>
+
+  <script src="/script.js" defer></script>
+</body>
+</html>

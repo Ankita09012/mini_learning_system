@@ -9,7 +9,8 @@ import mongoose from 'mongoose'
 import { typeDefs } from './schema.js'
 import { User, Course, Enrollment } from './models.js'
 
-const databaseUrl = 'mongodb://127.0.0.1:27017/mini_lms'
+//const databaseUrl = 'mongodb://127.0.0.1:27017/mini_lms'
+const databaseUrl = process.env.MONGO_URL || 'mongodb://127.0.0.1:27017/mini_lms'
 const secret = process.env.JWT_SECRET || 'secret'
 const cookieName = 'mini_lms_token'
 
@@ -246,7 +247,15 @@ app.use('/graphql', expressMiddleware(server, {
 
 app.use(express.static('public'))
 
-httpServer.listen(4000, function () {
-  console.log('Website is ready at http://localhost:4000')
-  console.log('GraphQL API is ready at http://localhost:4000/graphql')
+// httpServer.listen(4000, function () {
+//   console.log('Website is ready at http://localhost:4000')
+//   console.log('GraphQL API is ready at http://localhost:4000/graphql')
+// })
+
+
+const port = process.env.PORT || 4000
+
+httpServer.listen(port, '0.0.0.0', function () {
+  console.log(`Website is ready at http://localhost:${port}`)
+  console.log(`GraphQL API is ready at http://localhost:${port}/graphql`)
 })
